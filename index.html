@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<link rel="preload" as="image" href="assets/entrance.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/slide-cakes.webp" fetchpriority="high">
+<title>Hamdard Sweets &amp; Bakers — Virtual Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#bc1f26; --red-dark:#8f151b; --red-soft:#fbe9e7;
+  --cream:#fff8ec; --cream-2:#f7ecd7; --paper:#fffdf8;
+  --navy:#26264e; --navy-2:#32325f; --ink:#2b2118; --muted:#7a6a58;
+  --gold:#c19a4b; --gold-soft:#f3e5c3;
+  --line:#ead9bd; --card:#ffffff; --shadow:0 10px 30px rgba(60,30,5,.14);
+  --wa:#1faa55; --wa-dark:#128c4a;
+  --bg:var(--cream); --surface:var(--paper); --text:var(--ink);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#17172b; --surface:#22223c; --card:#262642; --text:#f6ecd9; --muted:#c9b998; --line:#3d3d63; --cream:#1d1d33; --cream-2:#26264a; --red-soft:#3a1d22; --shadow:0 10px 30px rgba(0,0,0,.45); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-tap-highlight-color:transparent}
+button,[role="button"],select,input,textarea{font-family:inherit}
+button{min-height:44px;cursor:pointer}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;margin:0}
+.script{font-family:'Great Vibes',cursive;font-weight:400}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+/* ---------- Entrance ---------- */
+#entrance{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;background:#111 url('assets/entrance.webp') center 22%/cover no-repeat;transition:opacity .7s ease, visibility .7s}
+#entrance::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,8,4,.25) 0%,rgba(20,8,4,.05) 35%,rgba(15,5,2,.82) 82%)}
+#entrance.open{opacity:0;visibility:hidden;pointer-events:none}
+.entrance-card{position:relative;text-align:center;padding:28px 22px calc(30px + env(safe-area-inset-bottom));color:#fff;width:100%;max-width:560px;animation:rise .8s ease both}
+.entrance-card .badge{display:inline-block;background:var(--red);color:#fff;font-size:.72rem;letter-spacing:.18em;font-weight:600;padding:7px 14px;border-radius:999px;text-transform:uppercase}
+.entrance-card h1{font-size:clamp(2.6rem,9vw,4.2rem);line-height:1.02;margin:12px 0 2px;text-shadow:0 3px 18px rgba(0,0,0,.5)}
+.entrance-card .script{font-size:clamp(2.4rem,8vw,3.4rem);color:#ffd98a;line-height:1}
+.entrance-card p{margin:10px auto 20px;max-width:420px;font-size:.95rem;color:#f3e9d7}
+.enter-btn{background:var(--red);color:#fff;border:0;border-radius:999px;padding:15px 42px;font-size:1.05rem;font-weight:700;letter-spacing:.02em;box-shadow:0 12px 28px rgba(188,31,38,.5);transition:transform .2s, background .2s;width:min(100%,340px)}
+.enter-btn:hover{background:var(--red-dark);transform:translateY(-2px)}
+.entrance-note{margin-top:14px;font-size:.8rem;color:#e8dcc4}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+/* ---------- Header ---------- */
+header.site{position:sticky;top:0;z-index:60;background:var(--navy);color:#fff;box-shadow:0 4px 18px rgba(10,10,40,.35)}
+.topbar{display:flex;align-items:center;gap:10px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+.brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#fff}
+.brand .bname{line-height:1.05}
+.brand .bname .script{font-size:1.65rem;color:#fff}
+.brand .bname small{display:block;font-family:'Poppins';font-size:.6rem;letter-spacing:.24em;color:#ffd98a;text-transform:uppercase;margin-top:1px}
+.hbtn{position:relative;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:12px;padding:0 14px;font-weight:600;font-size:.86rem;display:inline-flex;align-items:center;gap:7px;min-height:44px}
+.hbtn:hover{background:rgba(255,255,255,.2)}
+.hbtn svg{width:20px;height:20px;flex:none}
+.badge-dot{position:absolute;top:-7px;right:-7px;background:var(--red);color:#fff;font-size:.68rem;font-weight:700;min-width:21px;height:21px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid var(--navy)}
+.badge-dot.hide{display:none}
+.cart-count{background:#ffd98a;color:#3a2403;border-radius:999px;font-size:.72rem;font-weight:700;padding:1px 7px}
+.subbar{background:var(--red);color:#fff;font-size:.78rem}
+.subbar .wrap{display:flex;gap:14px;align-items:center;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
+.subbar a{color:#fff;text-decoration:none;font-weight:600}
+.subbar .sp{flex:1}
+
+/* new order banner */
+#orderBanner{display:none;background:linear-gradient(90deg,#8f151b,#bc1f26);color:#fff}
+#orderBanner.show{display:block;animation:slideDown .45s ease}
+#orderBanner .wrap{display:flex;align-items:center;gap:10px;padding-top:9px;padding-bottom:9px;font-size:.88rem;font-weight:600}
+#orderBanner button{margin-left:auto;background:#fff;color:var(--red-dark);border:0;border-radius:999px;padding:6px 16px;font-weight:700;min-height:36px}
+@keyframes slideDown{from{transform:translateY(-100%);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- Aisle nav ---------- */
+.aisle-nav{position:sticky;top:104px;z-index:55;background:var(--bg);padding:12px 0 10px}
+.aisle-nav .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.aisle-nav .wrap::-webkit-scrollbar{display:none}
+.pill{flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:9px 16px;font-weight:600;font-size:.85rem;min-height:44px;transition:all .18s}
+.pill.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pill:hover{border-color:var(--gold)}
+
+/* ---------- Welcome strip ---------- */
+.welcome{padding:22px 0 4px}
+.welcome .card{background:linear-gradient(120deg,var(--navy) 0%,var(--navy-2) 60%,#4a2c3a 100%);border-radius:20px;color:#fff;overflow:hidden;display:grid;grid-template-columns:1.2fr .8fr;box-shadow:var(--shadow)}
+.welcome .txt{padding:26px 24px}
+.welcome .txt h2{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.15}
+.welcome .txt h2 em{color:#ffd98a;font-style:normal}
+.welcome .txt p{color:#e9dfc9;font-size:.92rem;margin:10px 0 16px;max-width:44ch}
+.welcome .txt .row{display:flex;gap:9px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);padding:8px 13px;border-radius:999px;font-size:.78rem;font-weight:600}
+.welcome .pic{min-height:190px;background:url('assets/storefront.webp') center/cover}
+@media(max-width:680px){.welcome .card{grid-template-columns:1fr}.welcome .pic{min-height:150px;order:-1}}
+
+/* ---------- Racks ---------- */
+.rack{margin:30px 0 8px;scroll-margin-top:170px}
+.rack-head{display:flex;align-items:flex-end;gap:14px;margin-bottom:6px}
+.rack-head h2{font-size:clamp(1.35rem,4vw,1.8rem);color:var(--text)}
+.rack-head h2 span{color:var(--red)}
+.rack-head p{margin:2px 0 0;color:var(--muted);font-size:.86rem}
+.rack-head .count{margin-left:auto;flex:none;background:var(--red-soft);color:var(--red-dark);font-weight:700;font-size:.75rem;padding:5px 11px;border-radius:999px}
+@media (prefers-color-scheme: dark){.rack-head .count{color:#ffb3ab}}
+.rack-photo{height:150px;border-radius:16px 16px 0 0;position:relative;overflow:hidden;background-color:var(--cream-2)}
+.rack-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rack-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(20,10,5,.45))}
+.rack-photo .tag{position:absolute;left:14px;bottom:10px;z-index:2;color:#fff;font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.shelf{background:var(--surface);border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;padding:18px 14px 8px;box-shadow:var(--shadow)}
+.shelf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+@media(max-width:520px){.shelf-grid{grid-template-columns:repeat(2,1fr);gap:11px}}
+.product{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;padding:0;width:100%;display:flex;flex-direction:column;transition:transform .18s, box-shadow .18s;position:relative}
+.product:hover{transform:translateY(-4px);box-shadow:0 14px 26px rgba(60,30,5,.18)}
+.product:active{transform:scale(.98)}
+.product .pimg{height:104px;object-fit:cover;width:100%;background-color:var(--cream-2)}
+.product .pbody{padding:10px 11px 12px;display:flex;flex-direction:column;gap:3px;flex:1;width:100%}
+.product h3{font-family:'Poppins';font-size:.9rem;font-weight:600;line-height:1.3}
+.product .unit{font-size:.72rem;color:var(--muted)}
+.product .prow{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:7px}
+.price{font-weight:700;color:var(--red);font-size:.95rem}
+.plus{width:34px;height:34px;min-height:34px;border-radius:50%;background:var(--red);color:#fff;border:0;font-size:1.15rem;line-height:1;display:flex;align-items:center;justify-content:center;flex:none}
+.shelf-line{height:10px;background:linear-gradient(180deg,#d9c096,#b99c68);border-radius:4px;margin:16px 2px 10px;box-shadow:0 4px 6px rgba(60,30,5,.25)}
+.demo-note{font-size:.75rem;color:var(--muted);text-align:center;padding:4px 0 2px}
+
+/* ---------- Modal (product popup) ---------- */
+.overlay{position:fixed;inset:0;background:rgba(18,10,5,.62);backdrop-filter:blur(3px);z-index:120;display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:var(--surface);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;animation:pop .32s cubic-bezier(.2,1.4,.4,1)}
+@media(min-width:640px){.overlay{align-items:center}.sheet{border-radius:22px}}
+@keyframes pop{from{transform:translateY(40px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.sheet .hero{height:230px;background-size:cover;background-position:center;position:relative}
+.sheet .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(15,5,2,.55))}
+.close-x{position:absolute;top:12px;right:12px;z-index:3;width:42px;height:42px;min-height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:1.15rem;font-weight:700;color:#333;display:flex;align-items:center;justify-content:center}
+.sheet .body{padding:18px 20px 22px}
+.sheet h2{font-size:1.45rem;line-height:1.2}
+.sheet .cat{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.sheet .desc{color:var(--muted);font-size:.92rem;margin:8px 0 14px;line-height:1.55}
+.sheet .pricerow{display:flex;align-items:baseline;gap:8px;margin-bottom:16px}
+.sheet .pricerow .price{font-size:1.5rem}
+.sheet .pricerow .unit{color:var(--muted);font-size:.85rem}
+.qtyrow{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.qtyrow label{font-weight:600;font-size:.9rem}
+.stepper{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.stepper button{width:46px;height:46px;min-height:46px;border:0;background:var(--cream-2);font-size:1.25rem;font-weight:700;color:var(--text)}
+.stepper input{width:56px;height:46px;border:0;text-align:center;font-size:1.05rem;font-weight:700;background:transparent;color:var(--text)}
+.line-total{margin-left:auto;font-weight:700;font-size:1.05rem}
+.line-total small{display:block;font-weight:500;color:var(--muted);font-size:.7rem;text-align:right}
+.add-btn{width:100%;background:var(--red);color:#fff;border:0;border-radius:14px;padding:15px;font-size:1rem;font-weight:700;transition:background .2s, transform .15s}
+.add-btn:hover{background:var(--red-dark)}
+.add-btn:active{transform:scale(.98)}
+.added-flash{animation:flash .5s}
+@keyframes flash{0%{background:var(--wa)}100%{background:var(--red)}}
+
+/* ---------- Cart drawer ---------- */
+#cartDrawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,94vw);background:var(--surface);z-index:130;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column;box-shadow:-14px 0 40px rgba(0,0,0,.3)}
+#cartDrawer.open{transform:none}
+#scrim{position:fixed;inset:0;background:rgba(15,8,4,.5);z-index:125;display:none}
+#scrim.show{display:block}
+.drawer-head{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.drawer-head h2{font-size:1.25rem;flex:1}
+.cart-items{flex:1;overflow:auto;padding:12px 18px}
+.cart-empty{text-align:center;color:var(--muted);padding:44px 10px;font-size:.92rem}
+.citem{display:flex;gap:11px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.citem .thumb{width:56px;height:56px;border-radius:10px;background-size:cover;flex:none}
+.citem .info{flex:1;min-width:0}
+.citem h4{margin:0;font-size:.88rem;font-weight:600;line-height:1.3}
+.citem .up{font-size:.75rem;color:var(--muted)}
+.citem .controls{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mini-step{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px}
+.mini-step button{width:32px;height:32px;min-height:32px;border:0;background:transparent;font-size:1rem;font-weight:700;color:var(--text)}
+.mini-step span{min-width:24px;text-align:center;font-weight:700;font-size:.85rem}
+.citem .lt{font-weight:700;font-size:.9rem;white-space:nowrap}
+.remove{background:none;border:0;color:var(--red);font-size:.75rem;font-weight:600;min-height:32px;padding:0 4px}
+.drawer-foot{border-top:1px solid var(--line);padding:15px 18px calc(15px + env(safe-area-inset-bottom))}
+.trow{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:5px}
+.trow.grand{font-size:1.08rem;font-weight:700;border-top:1px dashed var(--line);padding-top:9px;margin-top:8px}
+.checkout-btn{width:100%;background:var(--navy);color:#fff;border:0;border-radius:13px;padding:14px;font-weight:700;font-size:.98rem;margin-top:9px}
+.cont-btn{width:100%;background:transparent;color:var(--text);border:1.5px solid var(--line);border-radius:13px;padding:12px;font-weight:600;margin-top:8px}
+
+/* ---------- Checkout ---------- */
+#checkoutView{display:none;padding:26px 0 10px}
+#checkoutView.show{display:block;animation:rise .4s ease}
+.bill{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.bill-head{background:var(--navy);color:#fff;text-align:center;padding:18px 14px 14px}
+.bill-head .script{font-size:2rem;line-height:1}
+.bill-head small{letter-spacing:.22em;font-size:.62rem;color:#ffd98a;text-transform:uppercase}
+.bill-body{padding:18px 20px}
+.bill table{width:100%;border-collapse:collapse;font-size:.9rem}
+.bill th{text-align:left;color:var(--muted);font-weight:600;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;padding-bottom:8px}
+.bill th:last-child,.bill td:last-child{text-align:right}
+.bill td{padding:7px 0;border-top:1px dashed var(--line);vertical-align:top}
+.bill .tot td{border-top:2px solid var(--text);font-weight:700;font-size:1rem}
+.method{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:18px 0}
+.method label{border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;display:block;transition:all .15s;background:var(--surface)}
+.method label.sel{border-color:var(--red);background:var(--red-soft);box-shadow:0 0 0 1px var(--red)}
+.method input{position:absolute;opacity:0}
+.method b{display:block;font-size:.95rem}
+.method span{font-size:.78rem;color:var(--muted)}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:600;font-size:.85rem;margin-bottom:6px}
+.field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:12px 13px;font-size:.95rem;background:var(--surface);color:var(--text);min-height:48px}
+.field textarea{min-height:74px;resize:vertical}
+.field .err{color:var(--red);font-size:.76rem;margin-top:4px;display:none}
+.place-btn{width:100%;background:var(--wa);color:#fff;border:0;border-radius:14px;padding:16px;font-size:1.02rem;font-weight:700;box-shadow:0 10px 22px rgba(31,170,85,.35)}
+.place-btn:hover{background:var(--wa-dark)}
+.back-link{background:none;border:0;color:var(--red);font-weight:700;padding:10px 0;min-height:44px}
+.success{display:none;text-align:center;padding:30px 22px}
+.success.show{display:block;animation:pop .4s ease}
+.success .tick{width:74px;height:74px;border-radius:50%;background:var(--wa);color:#fff;font-size:2rem;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.success h3{font-size:1.5rem;margin-bottom:6px}
+.success p{color:var(--muted);font-size:.9rem}
+.success .ono{background:var(--cream-2);border:1.5px dashed var(--gold);border-radius:12px;padding:12px;margin:16px auto;max-width:340px;font-weight:700}
+.wa-btn{display:inline-flex;align-items:center;gap:9px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:999px;margin-top:8px;min-height:52px}
+.ghost-btn{display:inline-block;background:transparent;border:1.5px solid var(--line);color:var(--text);text-decoration:none;font-weight:600;padding:12px 20px;border-radius:999px;margin-top:10px;min-height:48px;cursor:pointer}
+
+/* ---------- Admin ---------- */
+#adminView{display:none;padding:26px 0}
+#adminView.show{display:block;animation:rise .4s ease}
+.tabs{display:flex;gap:9px;margin:16px 0}
+.tab{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 18px;font-weight:700;font-size:.88rem;color:var(--text);min-height:46px}
+.tab.active{background:var(--red);border-color:var(--red);color:#fff}
+.tab .n{background:#fff;color:var(--red-dark);border-radius:999px;font-size:.72rem;padding:1px 8px;margin-left:6px}
+.tab.active .n{background:#fff}
+.order-card{background:var(--card);border:1px solid var(--line);border-radius:15px;margin-bottom:12px;overflow:hidden;box-shadow:0 4px 14px rgba(60,30,5,.07)}
+.order-top{width:100%;background:none;border:0;text-align:left;padding:14px 16px;display:flex;gap:10px;align-items:center;color:var(--text);min-height:56px}
+.order-top .ono2{font-weight:700}
+.order-top .meta{font-size:.78rem;color:var(--muted)}
+.order-top .amt{margin-left:auto;font-weight:700;white-space:nowrap}
+.status{font-size:.68rem;font-weight:700;letter-spacing:.05em;padding:4px 9px;border-radius:999px;text-transform:uppercase;flex:none}
+.status.new{background:var(--red);color:#fff}
+.status.done{background:#dcefe2;color:#146c2e}
+@media (prefers-color-scheme: dark){.status.done{background:#1d3a28;color:#8fe3ab}}
+.order-detail{display:none;border-top:1px dashed var(--line);padding:14px 16px;font-size:.88rem}
+.order-card.exp .order-detail{display:block}
+.order-detail table{width:100%;border-collapse:collapse;margin:8px 0}
+.order-detail td{padding:4px 0;border-bottom:1px dotted var(--line)}
+.order-detail td:last-child{text-align:right;font-weight:600}
+.done-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700;margin-top:10px}
+.admin-empty{text-align:center;color:var(--muted);padding:36px 10px;border:1.5px dashed var(--line);border-radius:15px}
+.tabs{flex-wrap:wrap}
+.field select{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:12px 13px;font-size:.95rem;background:var(--surface);color:var(--text);min-height:48px}
+.admin-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(60,30,5,.07)}
+.admin-card h3{font-size:1.15rem;margin-bottom:4px}
+.admin-card .hint{color:var(--muted);font-size:.83rem;margin:4px 0 14px;line-height:1.5}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}}
+.form-grid .full{grid-column:1/-1}
+.fpreview{display:none;width:100%;max-height:190px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.save-item-btn{background:var(--red);color:#fff;border:0;border-radius:12px;padding:13px 24px;font-weight:700;font-size:.95rem}
+.save-item-btn:hover{background:var(--red-dark)}
+.icat-head{font-family:'Playfair Display',serif;font-weight:700;font-size:1.05rem;margin:18px 0 8px}
+.icat-head span{font-family:'Poppins';font-size:.72rem;color:var(--muted);font-weight:600;margin-left:6px}
+.irow{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:8px}
+.ithumb{width:52px;height:52px;border-radius:9px;object-fit:cover;flex:none;background-color:var(--cream-2)}
+.iinfo{flex:1;min-width:0}
+.iinfo b{display:block;font-size:.9rem;line-height:1.3}
+.iinfo small{color:var(--muted);font-size:.75rem}
+.iinfo small s{color:var(--red)}
+.iinfo em{color:var(--gold);font-style:normal;font-weight:700}
+.ibtn{border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:9px;padding:8px 12px;font-weight:600;font-size:.8rem;min-height:40px;flex:none}
+.ibtn.del{color:var(--red);border-color:#f0c4c4}
+.irow-empty{color:var(--muted);font-size:.85rem;border:1.5px dashed var(--line);border-radius:12px;padding:14px;margin-bottom:8px;text-align:center}
+
+/* ---------- Hero slider ---------- */
+.slider{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);margin-top:18px;background:#111}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;height:clamp(230px,42vw,380px);background-size:cover;background-position:center;position:relative}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,5,2,.08) 40%,rgba(12,5,2,.78))}
+.slide .cap{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;color:#fff}
+.slide .cap .kick{font-size:.68rem;letter-spacing:.2em;font-weight:700;color:#ffd98a;text-transform:uppercase}
+.slide .cap h2{font-size:clamp(1.5rem,5vw,2.3rem);line-height:1.12;margin:5px 0 10px;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.slide .cap button{background:var(--red);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:700;min-height:44px}
+.slider .dots{position:absolute;right:16px;bottom:16px;z-index:3;display:flex;gap:7px}
+.slider .dots button{width:11px;height:11px;min-height:11px;border-radius:50%;border:0;background:rgba(255,255,255,.45);padding:0}
+.slider .dots button.on{background:#ffd98a;transform:scale(1.25)}
+.slider .arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:1.2rem;font-weight:700;color:#333}
+.slider .arrow.prev{left:12px}.slider .arrow.next{right:12px}
+@media(max-width:640px){.slider .arrow{display:none}}
+
+/* ---------- Offers ---------- */
+.offers{margin:30px 0 4px;scroll-margin-top:170px}
+.offers-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.offers-head h2{font-size:clamp(1.4rem,4.5vw,1.9rem)}
+.offers-head h2 span{color:var(--red)}
+.offers-head .live{background:var(--red);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.1em;padding:5px 11px;border-radius:999px;text-transform:uppercase;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.65}}
+.offers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+@media(max-width:560px){.offers-grid{grid-template-columns:1fr 1fr;gap:11px}}
+.deal{background:var(--card);border:1.5px solid #f0c9a8;border-radius:16px;overflow:hidden;text-align:left;padding:0;width:100%;position:relative;box-shadow:0 8px 20px rgba(160,80,10,.13);transition:transform .18s;display:flex;flex-direction:column}
+.deal:hover{transform:translateY(-4px)}
+.deal .dimg{height:120px;object-fit:cover;width:100%;background-color:var(--cream-2)}
+.deal .dbody{padding:11px 12px 13px;display:flex;flex-direction:column;gap:3px;flex:1;width:100%}
+.deal h3{font-size:.92rem;font-weight:600;line-height:1.3}
+.deal .unit{font-size:.72rem;color:var(--muted)}
+.deal .drow{margin-top:auto;padding-top:8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.deal .old{color:var(--muted);text-decoration:line-through;font-size:.82rem}
+.deal .new{color:var(--red);font-weight:700;font-size:1.05rem}
+.off-badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--red);color:#fff;font-weight:700;font-size:.74rem;padding:5px 10px;border-radius:999px;box-shadow:0 4px 10px rgba(188,31,38,.45)}
+.card-badge{position:absolute;top:8px;left:8px;z-index:2;background:var(--red);color:#fff;font-weight:700;font-size:.68rem;padding:4px 8px;border-radius:999px}
+.old-inline{color:var(--muted);text-decoration:line-through;font-size:.78rem;font-weight:500;margin-right:5px}
+
+/* ---------- About ---------- */
+.about{margin:44px 0 10px;background:var(--navy);border-radius:22px;color:#fff;overflow:hidden;box-shadow:var(--shadow)}
+.about-grid{display:grid;grid-template-columns:340px 1fr}
+@media(max-width:720px){.about-grid{grid-template-columns:1fr}}
+.about .photo{min-height:380px;background:url('assets/owner.webp') center 18%/cover}
+@media(max-width:720px){.about .photo{min-height:340px}}
+.about .txt{padding:30px 28px}
+.about .txt .kick{color:#ffd98a;letter-spacing:.2em;font-size:.7rem;font-weight:700;text-transform:uppercase}
+.about .txt h2{font-size:clamp(1.6rem,4.5vw,2.2rem);margin:8px 0 4px}
+.about .txt .role{color:#ffd98a;font-weight:600;font-size:.9rem;margin-bottom:14px}
+.about .txt p{color:#e9dfc9;font-size:.93rem;line-height:1.65;margin:0 0 12px}
+.about .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.about .stats div{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:13px;padding:11px 15px}
+.about .stats b{display:block;font-size:1.05rem}
+.about .stats span{font-size:.72rem;color:#cfc3a6}
+.contact-line{margin-top:18px;font-size:.92rem}
+.contact-line a{color:#ffd98a;font-weight:700;text-decoration:none}
+
+/* ---------- Footer / toast ---------- */
+footer{margin-top:44px;background:var(--navy);color:#cfc3a6}
+footer .wrap{padding:26px 16px calc(26px + env(safe-area-inset-bottom));text-align:center;font-size:.85rem}
+footer .script{font-size:2rem;color:#fff}
+footer a{color:#ffd98a;text-decoration:none;font-weight:600}
+footer .credit{margin-top:12px;font-size:.78rem;color:#9d92b8}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,90px);background:var(--navy);color:#fff;padding:13px 22px;border-radius:999px;font-weight:600;font-size:.88rem;z-index:150;transition:transform .35s cubic-bezier(.2,1.2,.4,1);box-shadow:0 14px 30px rgba(0,0,0,.35);max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+.shop-view.hide{display:none}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<!-- ENTRANCE -->
+<div id="entrance" role="dialog" aria-label="Welcome to Hamdard Sweets and Bakers">
+  <div class="entrance-card">
+    <span class="badge">Since 1957</span>
+    <div class="script">Hamdard</div>
+    <h1>SWEETS &amp; BAKERS</h1>
+    <p>Welcome to our virtual shop — bilkul asal dukaan jaisa. Walk in, browse the racks, tap any product and order for pickup or home delivery.</p>
+    <button class="enter-btn" id="enterBtn">🚪 Enter the Shop</button>
+    <div class="entrance-note">Fresh cakes • Biscuits &amp; khari • Mithai • Juices &amp; cold drinks</div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="site">
+  <div class="wrap topbar">
+    <div class="brand">
+      <img src="assets/logo.webp" alt="Hamdard Sweets and Bakers logo">
+      <div class="bname"><span class="script">Hamdard</span><small>Sweets &amp; Bakers • Since 1957</small></div>
+    </div>
+    <button class="hbtn" id="bellBtn" aria-label="New order notifications">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      <span class="badge-dot hide" id="bellBadge">0</span>
+    </button>
+    <button class="hbtn" id="adminBtn">Admin Panel</button>
+    <button class="hbtn" id="cartBtn" aria-label="Open cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+  <div class="subbar"><div class="wrap">
+    <span>📞 Order on WhatsApp: <a href="https://wa.me/923336275901" target="_blank" rel="noopener">0333 6275901</a></span>
+    <span class="sp"></span><span>🏠 Home delivery available</span><span>🛍️ Pickup from shop</span>
+  </div></div>
+  <div id="orderBanner"><div class="wrap"><span>🔔 New order received!</span><button id="bannerViewBtn">View Order</button></div></div>
+</header>
+
+<main class="wrap">
+  <!-- SHOP VIEW -->
+  <div class="shop-view" id="shopView">
+    <!-- HERO SLIDER -->
+    <section class="slider" id="heroSlider" aria-label="Featured products">
+      <div class="slides" id="slidesTrack">
+        <div class="slide" style="background-image:url('assets/slide-cakes.webp')"><div class="cap"><div class="kick">Fresh Cakes &amp; Biscuits</div><h2>Fresh Cream Cakes &amp;<br>oven-fresh biscuits</h2><button data-goto="rack-cakes">Shop Cakes &amp; Biscuits →</button></div></div>
+        <div class="slide" style="background-image:url('assets/slide-sweets.webp')"><div class="cap"><div class="kick">Sweets</div><h2>Fresh Mithai, made<br>the traditional way</h2><button data-goto="rack-sweets">Shop Sweets →</button></div></div>
+        <div class="slide" style="background-image:url('assets/slide-beverages.webp')"><div class="cap"><div class="kick">Beverages &amp; Drinks</div><h2>Juices &amp; Cold Drinks,<br>full chilled</h2><button data-goto="rack-beverages">Shop Drinks →</button></div></div>
+        <div class="slide" style="background-image:url('assets/slide-dairy.webp');background-position:center 35%"><div class="cap"><div class="kick">Milk &amp; Dairy Products</div><h2>Fresh milk, dahi,<br>butter &amp; cream</h2><button data-goto="rack-dairy">Shop Dairy →</button></div></div>
+        <div class="slide" style="background-image:url('assets/slide-snacks.webp')"><div class="cap"><div class="kick">Snacks &amp; Pizza</div><h2>Hot pizza, fries &amp;<br>crispy snacks</h2><button data-goto="rack-snacks">Shop Snacks &amp; Pizza →</button></div></div>
+        <div class="slide" style="background-image:url('assets/slide-kids.webp')"><div class="cap"><div class="kick">Kids Eatables</div><h2>Candies, jellies &amp;<br>treats for kids</h2><button data-goto="rack-kids">Shop Kids Eatables →</button></div></div>
+        <div class="slide" style="background-image:url('assets/slide-grocery.webp');background-position:center 30%"><div class="cap"><div class="kick">Grocery Items</div><h2>Daily essentials — tea,<br>coffee, jam &amp; honey</h2><button data-goto="rack-grocery">Shop Grocery →</button></div></div>
+      </div>
+      <button class="arrow prev" id="slidePrev" aria-label="Previous slide">‹</button>
+      <button class="arrow next" id="slideNext" aria-label="Next slide">›</button>
+      <div class="dots" id="slideDots"></div>
+    </section>
+
+    <section class="welcome">
+      <div class="card">
+        <div class="txt">
+          <h2>Assalam-o-Alaikum! Welcome <em>inside</em> Hamdard.</h2>
+          <p>You are standing inside our shop. Har rack par wohi products hain jo asal counter par lagay hain — kisi bhi product ko touch karein, quantity likhein aur cart mein daal dein.</p>
+          <div class="row"><span class="chip">🎂 Fresh cakes daily</span><span class="chip">🍪 Biscuits &amp; khari</span><span class="chip">🥤 Chilled drinks</span><span class="chip">🎁 Gift baskets</span></div>
+        </div>
+        <div class="pic" role="img" aria-label="Hamdard Sweets and Bakers storefront at night"></div>
+      </div>
+    </section>
+
+    <!-- OFFERS / SALE -->
+    <section class="offers" id="offers">
+      <div class="offers-head"><h2>🔥 Offers <span>/ Sale</span></h2><span class="live">Limited Time</span></div>
+      <div class="offers-grid" id="offersGrid"></div>
+      <p class="demo-note" style="text-align:left">Demo offers for this preview — the shop can replace these deals anytime.</p>
+    </section>
+
+    <nav class="aisle-nav" aria-label="Shop aisles"><div class="wrap" id="aislePills" style="padding-left:0;padding-right:0"></div></nav>
+    <div id="racks"></div>
+    <p class="demo-note">Demo prices are shown for this preview. Original per-item photos &amp; prices will be updated soon.</p>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="about-grid">
+        <div class="photo" role="img" aria-label="Owner of Hamdard Sweets and Bakers at his office desk"></div>
+        <div class="txt">
+          <div class="kick">About Us</div>
+          <h2>A family tradition of taste, since 1957</h2>
+          <div class="role">Owner — Hamdard Sweets &amp; Bakers</div>
+          <p>Hamdard Sweets &amp; Bakers has been serving families since 1957 — a family tradition of fresh baking, traditional mithai and honest quality. From our signature fresh cream cakes and oven-warm biscuits to chilled juices and everyday grocery, everything on our counters is prepared and stocked fresh, every single day.</p>
+          <p>This virtual store is our shop, opened for you at home: browse the same racks, pick your favourites, and get them ready for pickup — or delivered to your doorstep.</p>
+          <div class="stats">
+            <div><b>Since 1957</b><span>Trusted family shop</span></div>
+            <div><b>Fresh Daily</b><span>Cakes, biscuits &amp; mithai</span></div>
+            <div><b>Pickup + Delivery</b><span>Order in minutes</span></div>
+          </div>
+          <div class="contact-line">📞 / WhatsApp: <a href="https://wa.me/923336275901" target="_blank" rel="noopener">0333 6275901</a></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CHECKOUT VIEW -->
+  <section id="checkoutView" aria-label="Checkout and bill">
+    <button class="back-link" id="backToShop1">← Continue shopping</button>
+    <div class="bill" id="billBox">
+      <div class="bill-head"><div class="script">Hamdard</div><small>Sweets &amp; Bakers • Since 1957</small></div>
+      <div class="bill-body" id="billBody"></div>
+      <div class="success" id="successBox"></div>
+    </div>
+  </section>
+
+  <!-- ADMIN VIEW -->
+  <section id="adminView" aria-label="Admin panel">
+    <button class="back-link" id="backToShop2">← Back to shop</button>
+    <h2 style="font-size:1.7rem">Admin Panel</h2>
+    <p style="color:var(--muted);font-size:.88rem;margin:6px 0 0">Yahan se orders dekhein aur shop ke items manage karein — kisi bhi category mein naya item (description, price aur picture ke sath) add karein, woh foran customers ko shop mein nazar aane lage ga. Orders is device ke inbox mein aate hain aur shop ke WhatsApp (0333 6275901) par bhi jate hain.</p>
+    <div class="tabs">
+      <button class="tab active" id="tabNew">New Orders <span class="n" id="newCount">0</span></button>
+      <button class="tab" id="tabAll">All Orders</button>
+      <button class="tab" id="tabItems">📦 Add / Manage Items</button>
+    </div>
+    <div id="ordersList"></div>
+    <div id="itemsPane" style="display:none">
+      <div class="admin-card">
+        <h3 id="itemFormTitle">➕ Add New Item</h3>
+        <p class="hint">Category select karein, item ka naam, description, price aur picture add karein — item foran shop ki usi category mein customers ko nazar aane lage ga. Old Price lagayein ge to item Offers / Sale section mein bhi ayega.</p>
+        <div class="form-grid">
+          <div class="field"><label for="fCat">Category *</label><select id="fCat"></select></div>
+          <div class="field"><label for="fName">Item Name *</label><input id="fName" type="text" placeholder="e.g. Strawberry Cream Cake"></div>
+          <div class="field"><label for="fUnit">Unit / Pack Size</label><input id="fUnit" type="text" placeholder="e.g. 1 lb • 500 g pack • per piece"></div>
+          <div class="field"><label for="fPrice">Price (Rs) *</label><input id="fPrice" type="number" min="1" inputmode="numeric" placeholder="e.g. 750"></div>
+          <div class="field"><label for="fOld">Old Price (Rs) — sale ke liye, optional</label><input id="fOld" type="number" min="0" inputmode="numeric" placeholder="e.g. 900"></div>
+          <div class="field"><label for="fPreset">Picture — shop ki ready photos se</label><select id="fPreset"></select></div>
+          <div class="field full"><label for="fDesc">Description</label><textarea id="fDesc" placeholder="Item ki mukhtasar description — taste, size, kis ke liye best hai"></textarea></div>
+          <div class="field"><label for="fFile">Ya apni picture upload karein</label><input id="fFile" type="file" accept="image/*"></div>
+          <div class="field"><label>Picture Preview</label><img id="fPreview" class="fpreview" alt="Item picture preview"></div>
+        </div>
+        <div class="form-actions">
+          <button class="save-item-btn" id="saveItemBtn">✓ Add Item to Shop</button>
+          <button class="ghost-btn" id="cancelEditBtn" style="display:none;margin-top:0">Cancel Edit</button>
+        </div>
+        <p class="hint" id="itemFormMsg" style="margin-bottom:0"></p>
+      </div>
+      <h3 style="margin:22px 0 4px;font-size:1.25rem">Shop Items — Category Wise</h3>
+      <p style="color:var(--muted);font-size:.83rem;margin:0">Kisi bhi item ko Edit ya Delete karein — tabdeeli foran shop mein lag jayegi.</p>
+      <div id="itemsList"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="script">Hamdard</div>
+    <div>SWEETS &amp; BAKERS • SINCE 1957</div>
+    <div style="margin-top:10px">Order &amp; contact — WhatsApp: <a href="https://wa.me/923336275901" target="_blank" rel="noopener">0333 6275901</a></div>
+    <div class="credit">Prepared by: Zulfiqar Ali Sajid</div>
+  </div>
+</footer>
+
+<!-- PRODUCT POPUP -->
+<div class="overlay" id="productOverlay">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Product details">
+    <div class="hero" id="popHero"><button class="close-x" id="popClose" aria-label="Close">✕</button></div>
+    <div class="body">
+      <div class="cat" id="popCat"></div>
+      <h2 id="popName"></h2>
+      <p class="desc" id="popDesc"></p>
+      <div class="pricerow"><span class="price" id="popPrice"></span><span class="unit" id="popUnit"></span></div>
+      <div class="qtyrow">
+        <label for="popQty">Quantity</label>
+        <div class="stepper">
+          <button id="qtyMinus" aria-label="Decrease quantity">−</button>
+          <input id="popQty" type="number" min="1" max="99" value="1" inputmode="numeric">
+          <button id="qtyPlus" aria-label="Increase quantity">+</button>
+        </div>
+        <div class="line-total"><small>Total</small><span id="popTotal"></span></div>
+      </div>
+      <button class="add-btn" id="popAdd">🛒 Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<!-- CART -->
+<div id="scrim"></div>
+<aside id="cartDrawer" aria-label="Shopping cart">
+  <div class="drawer-head"><h2>Your Basket 🧺</h2><button class="close-x" id="cartClose" style="position:static" aria-label="Close cart">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<div id="toast" role="status"></div>
+
+<script>
+/* ================= CONFIG ================= */
+var SHOP_WHATSAPP = "923336275901"; /* Admin WhatsApp: 0333 6275901 */
+/* Plug a form-to-email endpoint (e.g. FormSubmit / Web3Forms) here later;
+   when set, every order is ALSO POSTed there as JSON. Leave "" to disable. */
+var ORDER_FORM_ENDPOINT = "";
+var ORDERS_KEY = "hamdard_orders_v1";
+var DELIVERY_FEE = 150, FREE_DELIVERY_ABOVE = 2000;
+
+/* ================= CATALOG (dummy demo prices) ================= */
+var CATS = [
+  {id:"cakes",    name:"Fresh Cakes & Biscuits", urdu:"Counter No. 1", img:"assets/cat-cakes.webp",   tag:"Fresh cakes, biscuits & khari — baked daily"},
+  {id:"sweets",   name:"Sweets", urdu:"Mithai Counter", img:"assets/cat-sweets.webp", tag:"Traditional mithai, fresh every day"},
+  {id:"beverages", name:"Beverages & Drinks", urdu:"Fridge Section", img:"assets/cat-beverages.webp", tag:"Juices, soft drinks & water — full chilled"},
+  {id:"dairy",    name:"Milk & Dairy Products", urdu:"Dairy Section", img:"assets/cat-dairy.webp", tag:"Fresh milk, dahi, butter & cream"},
+  {id:"snacks",   name:"Snacks & Pizza", urdu:"Snack Rack", img:"assets/cat-snacks.webp", tag:"Chips, patties, fries & fresh pizza"},
+  {id:"kids",     name:"Kids Eatables", urdu:"Kids Corner", img:"assets/cat-kids.webp", tag:"Chocolates, candies & treats for kids"},
+  {id:"grocery",  name:"Grocery Items", urdu:"Grocery Shelf", img:"assets/cat-grocery.webp", tag:"Daily essentials, jam, coffee & gifts"}
+];
+var DEFAULT_PRODUCTS = [
+  {id:1, cat:"cakes", name:"Chocolate Fudge Cake", unit:"1 lb", price:699, oldPrice:850, img:"assets/prod-chocfudge.webp", pos:"center", desc:"Our best-selling fresh cake — soft chocolate sponge, rich fudge icing and cream rosettes, made fresh in the shop every day."},
+  {id:2, cat:"cakes", name:"Black Forest Cake", unit:"1 lb", price:800, img:"assets/prod-blackforest.webp", pos:"center", desc:"Classic black forest with fresh cream, chocolate shavings and cherries — the birthday favourite at Hamdard since decades."},
+  {id:3, cat:"cakes", name:"Pineapple Cream Cake", unit:"1 lb", price:750, img:"assets/prod-pineapple.webp", pos:"center 30%", desc:"Light vanilla sponge layered with fresh cream and juicy pineapple pieces. Cool, creamy and perfect for family daawats."},
+  {id:4, cat:"cakes", name:"Coffee Crunch Cake", unit:"1 lb", price:900, img:"assets/prod-coffeecrunch.webp", pos:"center 30%", desc:"Mocha cream cake with a crunchy coffee topping — a premium pick for coffee lovers and special occasions."},
+  {id:5, cat:"biscuits", name:"Butter Biscuits", unit:"500 g pack", price:280, oldPrice:350, img:"assets/prod-butterbiscuits.webp", pos:"center", desc:"Golden, melt-in-mouth butter biscuits baked in our own oven. The all-time chai partner of every home."},
+  {id:6, cat:"biscuits", name:"Nankhatai", unit:"500 g pack", price:380, img:"assets/prod-nankhatai.webp", pos:"center", desc:"Traditional desi-ghee nankhatai — soft, crumbly and full of that old-Lahore bakery aroma."},
+  {id:7, cat:"biscuits", name:"Choco Chip Cookies", unit:"400 g pack", price:420, img:"assets/prod-chocochip.webp", pos:"center", desc:"Crunchy cookies loaded with real chocolate chips. Kids love them, elders finish the pack."},
+  {id:8, cat:"biscuits", name:"Zeera Biscuits", unit:"500 g pack", price:320, img:"assets/prod-zeera.webp", pos:"center", desc:"Lightly salted cumin biscuits — halka, crispy aur chai ke liye perfect, bilkul counter wali fresh tray se."},
+  {id:9, cat:"biscuits", name:"Khari Puff (Namkeen)", unit:"400 g pack", price:250, img:"assets/prod-khari.webp", pos:"center", desc:"Flaky, layered namkeen khari — garam chai ke saath subah ka best nashta, fresh from the tray."},
+  {id:10, cat:"biscuits", name:"Cake Rusk", unit:"450 g pack", price:300, img:"assets/prod-cakerusk.webp", pos:"center", desc:"Golden twice-baked cake rusks, neatly packed under the juice shelf — doodh-chai mein dubo kar khayein."},
+  {id:11, cat:"teacakes", name:"Plain Tea Cake", unit:"per piece pack", price:280, img:"assets/prod-teacake.webp", pos:"center", desc:"Soft, fresh plain tea cake in a sealed pack — shaam ki chai ke liye har ghar ki pasand."},
+  {id:12, cat:"teacakes", name:"Fruit Tea Cake", unit:"per piece pack", price:320, img:"assets/prod-teacake.webp", pos:"center 70%", desc:"Tea cake studded with tutti-frutti and dry fruit — meetha, soft aur bilkul fresh."},
+  {id:13, cat:"teacakes", name:"Fresh Mithai Mix", unit:"500 g box", price:650, img:"assets/prod-mithaimix.webp", pos:"center", desc:"Assorted fresh mithai from our window display — barfi, laddu aur gulab jamun ka mix, tyohar aur mehmaan-nawazi ke liye."},
+  {id:14, cat:"teacakes", name:"Coconut Sweets (Khopra Mithai)", unit:"per tray pack", price:300, img:"assets/prod-coconut.webp", pos:"center 30%", desc:"White coconut sweets from the lower counter tray — naram, taaza aur halki mithaas."},
+  {id:15, cat:"drinks", name:"Fruitien Mango Juice", unit:"1 litre", price:150, oldPrice:180, img:"assets/prod-mango.webp", pos:"center", desc:"Chilled Fruitien mango — fridge ki sab se chalti hui shelf. Garam din mein thanda saath."},
+  {id:16, cat:"drinks", name:"Fruitien Apple Juice", unit:"1 litre", price:180, img:"assets/prod-applejuice.webp", pos:"center", desc:"Crisp apple juice, fully chilled. Bachon ke lunch box aur mehmaanon ke liye best."},
+  {id:17, cat:"drinks", name:"Fruitien Pomegranate Juice", unit:"1 litre", price:190, img:"assets/prod-pomjuice.webp", pos:"center", desc:"Anaar ka rich juice — sehat aur zaiqa dono, fridge se bilkul thanda."},
+  {id:18, cat:"drinks", name:"Coca-Cola", unit:"1.5 litre bottle", price:160, img:"assets/prod-cola.webp", pos:"center", desc:"Ice-cold Coca-Cola from our 3-door fridge — daawat aur pizza nights ka lazmi saathi."},
+  {id:19, cat:"drinks", name:"Pepsi / 7Up Can", unit:"250 ml can", price:70, img:"assets/prod-cans.webp", pos:"center", desc:"Chilled soft-drink cans — Pepsi, 7Up, Mountain Dew aur Mirinda, jo flavour chahiye note kar dein."},
+  {id:20, cat:"drinks", name:"Mineral Water (Nestle / Next)", unit:"1.5 litre bottle", price:80, img:"assets/prod-water.webp", pos:"center", desc:"Sealed mineral water bottles, entrance rack se fresh stock."},
+  {id:21, cat:"snacks", name:"Jubilee Chocolate", unit:"per piece", price:40, img:"assets/prod-jubilee.webp", pos:"center", desc:"Counter ki mashhoor Jubilee chocolate — sirf Rs 40 mein bachon ki khushi."},
+  {id:22, cat:"snacks", name:"Gummy Candy Pack", unit:"per pack", price:60, img:"assets/prod-gummy.webp", pos:"center", desc:"Watermelon, banana aur orange soft gummy candies — counter ki front shelf se."},
+  {id:23, cat:"snacks", name:"Creamory Wafers (Chocolate)", unit:"family pack", price:220, img:"assets/prod-wafers.webp", pos:"center", desc:"Crispy chocolate cream wafers — chai, school tiffin aur safar ke liye family pack."},
+  {id:24, cat:"snacks", name:"Lay's / Kurkure Party Pack", unit:"per pack", price:100, img:"assets/prod-chips.webp", pos:"center", desc:"Entrance rack ke fresh chips — Lay's aur Kurkure ke party packs, match night ke liye ready."},
+  {id:25, cat:"grocery", name:"Nescafé Classic", unit:"50 g jar", price:450, img:"assets/prod-nescafe.webp", pos:"center", desc:"Original Nescafé Classic — grocery shelf ki sab se oonchi demand, sealed jar."},
+  {id:26, cat:"grocery", name:"Mixed Fruit Jam", unit:"450 g jar", price:280, img:"assets/prod-jam.webp", pos:"center 35%", desc:"Nashtay ke liye fresh mixed fruit jam — toast, paratha rolls aur bachon ke sandwiches ke liye."},
+  {id:27, cat:"grocery", name:"Hamdard Gift Basket", unit:"per basket", price:1699, oldPrice:2000, img:"assets/prod-giftbasket.webp", pos:"center", desc:"Our signature wrapped gift basket — chocolates, juices, biscuits aur mithai ka premium set, kisi ko khush karne ke liye best tohfa."},
+  {id:28, cat:"grocery", name:"Birthday Candle Set (Number)", unit:"per piece", price:120, img:"assets/prod-candles.webp", pos:"center 35%", desc:"Golden number candles for birthday cakes — 0 to 9, cake ke saath lazmi add karein."},
+  {id:29, cat:"sweets", name:"Gulab Jamun", unit:"8 pc pack", price:450, img:"assets/prod-gulabjamun.webp", pos:"center", desc:"Soft, garam gulab jamun khushboo-daar sheeray mein — mithai counter ki shaan, roz fresh banti hai."},
+  {id:30, cat:"sweets", name:"Barfi Mix", unit:"500 g box", price:550, img:"assets/prod-barfi.webp", pos:"center", desc:"Plain, coconut aur pista barfi ka mix box — taaza doodh se bani hui asal mithai."},
+  {id:31, cat:"beverages", name:"Rooh Afza Sharbat", unit:"800 ml bottle", price:380, img:"assets/prod-roohafza.webp", pos:"center", desc:"Original Rooh Afza — thanday doodh ya paani mein milayein, garmiyon ka sab se best sharbat."},
+  {id:32, cat:"dairy", name:"Fresh Milk (Doodh)", unit:"1 litre", price:230, img:"assets/prod-milk.webp", pos:"center", desc:"Taaza doodh, roz subah fresh supply — chai, kheer aur bachon ke liye best."},
+  {id:33, cat:"dairy", name:"Desi Dahi (Yogurt)", unit:"500 g", price:180, img:"assets/prod-dahi.webp", pos:"center 35%", desc:"Gaarha desi dahi — raita, lassi aur khanay ke saath, bilkul ghar jaisa zaiqa."},
+  {id:34, cat:"dairy", name:"Fresh Cream", unit:"200 ml pack", price:160, img:"assets/prod-cream.webp", pos:"center", desc:"Fresh cream pack — cakes, fruit chaat aur desserts ke liye perfect."},
+  {id:35, cat:"dairy", name:"Makhan (Butter)", unit:"100 g", price:340, img:"assets/prod-dairyboard.webp", pos:"18% center", desc:"Asli creamy makhan — parathay, toast aur cooking ke liye."},
+  {id:36, cat:"dairy", name:"Cheese Slices", unit:"10 slices pack", price:420, img:"assets/prod-dairyboard.webp", pos:"85% center", desc:"Cheese slices ka ready pack — sandwiches, burgers aur pizza ke liye."},
+  {id:37, cat:"dairy", name:"Chocolate Flavoured Milk", unit:"250 ml bottle", price:95, img:"assets/prod-chocmilk.webp", pos:"center", desc:"Thanda chocolate milk — bachon ka favourite, fridge se bilkul chilled."},
+  {id:38, cat:"snacks", name:"Chicken Tikka Pizza", unit:"Regular 9 inch", price:850, oldPrice:1050, img:"assets/prod-pizzatikka.webp", pos:"center", desc:"Fresh baked chicken tikka pizza — loaded cheese, tikka chunks aur shop ki special sauce. Order par fresh banta hai."},
+  {id:39, cat:"snacks", name:"Cheese Pizza", unit:"Small 6 inch", price:499, img:"assets/prod-pizzacheese.webp", pos:"center", desc:"Cheesy small pizza — bachon aur halki bhook ke liye, garam aur fresh."},
+  {id:40, cat:"snacks", name:"French Fries", unit:"large pack", price:260, img:"assets/prod-fries.webp", pos:"center 35%", desc:"Crispy golden french fries, chaat masala ke saath — garam garam serve."},
+  {id:41, cat:"snacks", name:"Chicken Patties", unit:"2 pc", price:120, img:"assets/prod-patties.webp", pos:"center", desc:"Flaky chicken patties — bakery counter ke mashhoor, chai ke saath best."},
+  {id:42, cat:"kids", name:"Lollipop Pack", unit:"6 pc pack", price:60, img:"assets/prod-lollipop.webp", pos:"center", desc:"Fruity lollipops ka pack — strawberry, orange aur cola flavours."},
+  {id:43, cat:"kids", name:"Jelly Cups", unit:"4 pc pack", price:130, img:"assets/prod-jelly.webp", pos:"center", desc:"Rang-birangi jelly cups — bachon ki party aur lunch box ke liye."},
+  {id:44, cat:"kids", name:"Choco Bar", unit:"per piece", price:70, img:"assets/prod-chocobar.webp", pos:"center 35%", desc:"Creamy chocolate bar — chhoti si khushi, har bache ki pasand."},
+  {id:45, cat:"grocery", name:"Tapal Danedar Tea", unit:"250 g pack", price:520, img:"assets/prod-tea.webp", pos:"center", desc:"Original Tapal Danedar — kadak chai ke liye har ghar ki pehli pasand."},
+  {id:46, cat:"grocery", name:"Pure Honey (Shehed)", unit:"250 g jar", price:650, img:"assets/prod-honey.webp", pos:"center 35%", desc:"Khalis shehed — sehat aur mithaas dono, sealed jar mein."}
+];
+
+/* ---- Admin-managed catalog: items the admin adds / edits / deletes are kept
+   on this device (same store the page already uses for orders) and merged over
+   the default catalog, so customers see them in the shop right away. ---- */
+var CATALOG_KEY = "hamdard_catalog_v1";
+/* Old counter ids from the previous layout, mapped onto the new 7 sections */
+var CATMAP = {5:"cakes",6:"cakes",7:"cakes",8:"cakes",9:"cakes",10:"cakes",11:"cakes",12:"cakes",13:"sweets",14:"sweets",15:"beverages",16:"beverages",17:"beverages",18:"beverages",19:"beverages",20:"beverages",21:"kids",22:"kids"};
+function loadCatalogStore(){ try{ var s = JSON.parse(localStorage.getItem(CATALOG_KEY)||"null"); if(s && Array.isArray(s.custom) && Array.isArray(s.deleted) && s.edits) return s; }catch(e){} return {custom:[], deleted:[], edits:{}}; }
+var catalogStore = loadCatalogStore();
+function saveCatalogStore(){ try{ localStorage.setItem(CATALOG_KEY, JSON.stringify(catalogStore)); }catch(e){ toast("⚠️ Picture bohot bari hai — storage full ho gaya. Chhoti picture try karein."); } }
+function buildProducts(){
+  var list = [];
+  DEFAULT_PRODUCTS.forEach(function(p){
+    if(catalogStore.deleted.indexOf(p.id)>=0) return;
+    var item = Object.assign({}, p);
+    if(CATMAP[item.id]) item.cat = CATMAP[item.id];
+    var e = catalogStore.edits[item.id];
+    if(e) item = Object.assign(item, e);
+    list.push(item);
+  });
+  catalogStore.custom.forEach(function(p){ list.push(Object.assign({}, p)); });
+  return list;
+}
+var PRODUCTS = buildProducts();
+function refreshCatalog(){ PRODUCTS = buildProducts(); renderRacks(); renderOffers(); }
+
+function catName(id){ for(var i=0;i<CATS.length;i++) if(CATS[i].id===id) return CATS[i].name; return ""; }
+function prod(id){ var s = String(id); for(var i=0;i<PRODUCTS.length;i++) if(String(PRODUCTS[i].id)===s) return PRODUCTS[i]; return null; }
+function rs(n){ return "Rs " + n.toLocaleString("en-PK"); }
+
+/* ================= STATE ================= */
+var cart = {}; /* id -> qty */
+var orders = loadOrders();
+var adminTab = "new";
+var currentPop = null;
+
+function loadOrders(){ try{ var o = JSON.parse(localStorage.getItem(ORDERS_KEY)||"[]"); return Array.isArray(o)?o:[]; }catch(e){ return []; } }
+function saveOrders(){ try{ localStorage.setItem(ORDERS_KEY, JSON.stringify(orders)); }catch(e){} }
+function unreadCount(){ return orders.filter(function(o){return !o.read;}).length; }
+function newCount(){ return orders.filter(function(o){return o.status==="new";}).length; }
+
+/* ================= ENTRANCE ================= */
+document.getElementById("enterBtn").addEventListener("click", function(){
+  document.getElementById("entrance").classList.add("open");
+  window.scrollTo({top:0});
+});
+
+/* ================= RENDER RACKS ================= */
+var pillsEl = document.getElementById("aislePills");
+var allPill = document.createElement("button"); allPill.className="pill active"; allPill.textContent="🏪 All Racks";
+allPill.addEventListener("click", function(){ setPill(allPill); document.querySelectorAll(".rack").forEach(function(r){r.style.display="";}); window.scrollTo({top:document.getElementById("racks").offsetTop-150, behavior:"smooth"}); });
+pillsEl.appendChild(allPill);
+CATS.forEach(function(c){
+  var b=document.createElement("button"); b.className="pill"; b.textContent=c.name;
+  b.addEventListener("click", function(){ setPill(b); document.querySelectorAll(".rack").forEach(function(r){ r.style.display = (r.id==="rack-"+c.id)?"":"none"; }); document.getElementById("rack-"+c.id).scrollIntoView({behavior:"smooth"}); });
+  pillsEl.appendChild(b);
+});
+function setPill(btn){ pillsEl.querySelectorAll(".pill").forEach(function(p){p.classList.remove("active");}); btn.classList.add("active"); }
+
+/* Every section banner and product/offer photo is a plain eager <img src>:
+   no lazy loading, no deferred promotion — the browser fetches each photo
+   as soon as it is rendered, so every picture shows in every view. The
+   photos are small WebP files, so they stream in progressively while the
+   entrance and first hero slide (preloaded) paint instantly. */
+
+var racksEl = document.getElementById("racks");
+function renderRacks(){
+  racksEl.innerHTML = "";
+  CATS.forEach(function(c){
+    var items = PRODUCTS.filter(function(p){return p.cat===c.id;});
+    var sec = document.createElement("section"); sec.className="rack"; sec.id="rack-"+c.id;
+    var html = '<div class="rack-head"><div><h2>'+c.name+'</h2><p>'+c.urdu+' • '+c.tag+'</p></div><span class="count">'+items.length+' items</span></div>';
+    html += '<div class="rack-photo"><img src="'+c.img+'" alt="'+escapeHtml(c.name)+'"><span class="tag">📍 You are here — '+c.name+'</span></div>';
+    html += '<div class="shelf"><div class="shelf-grid">';
+    if(!items.length){ html += '<p class="demo-note" style="grid-column:1/-1;padding:16px 0">Is section mein abhi koi item nahi — Admin Panel se add karein.</p>'; }
+    items.forEach(function(p){
+      var off = p.oldPrice ? Math.round((1 - p.price/p.oldPrice)*100) : 0;
+      html += '<button class="product" data-id="'+p.id+'" aria-label="'+escapeHtml(p.name)+'">'
+        + (off ? '<span class="card-badge">SALE −'+off+'%</span>' : '')
+        + '<img class="pimg" src="'+p.img+'" alt="'+escapeHtml(p.name)+'" style="object-position:'+(p.pos||"center")+'">'
+        + '<span class="pbody"><h3>'+escapeHtml(p.name)+'</h3><span class="unit">'+escapeHtml(p.unit||"")+'</span>'
+        + '<span class="prow"><span class="price">'+(off?'<span class="old-inline">'+rs(p.oldPrice)+'</span>':'')+rs(p.price)+'</span><span class="plus">+</span></span></span></button>';
+    });
+    html += '</div><div class="shelf-line"></div></div>';
+    sec.innerHTML = html;
+    racksEl.appendChild(sec);
+  });
+}
+renderRacks();
+racksEl.addEventListener("click", function(e){
+  var card = e.target.closest(".product"); if(!card) return;
+  openProduct(card.getAttribute("data-id"));
+});
+
+/* ================= PRODUCT POPUP ================= */
+var overlay = document.getElementById("productOverlay");
+function openProduct(id){
+  var p = prod(id); if(!p) return; currentPop = p;
+  document.getElementById("popHero").style.backgroundImage = "url('"+p.img+"')";
+  document.getElementById("popHero").style.backgroundPosition = p.pos||"center";
+  document.getElementById("popHero").style.backgroundSize = "cover";
+  document.getElementById("popCat").textContent = catName(p.cat);
+  document.getElementById("popName").textContent = p.name;
+  document.getElementById("popDesc").textContent = p.desc;
+  document.getElementById("popPrice").innerHTML = (p.oldPrice ? '<span class="old-inline" style="font-size:1rem">'+rs(p.oldPrice)+'</span>' : '') + rs(p.price) + (p.oldPrice ? ' <span style="background:var(--red);color:#fff;font-size:.72rem;padding:3px 9px;border-radius:999px;vertical-align:middle">SAVE '+rs(p.oldPrice-p.price)+'</span>' : '');
+  document.getElementById("popUnit").textContent = "per " + p.unit;
+  document.getElementById("popQty").value = cart[id] || 1;
+  updatePopTotal();
+  overlay.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeProduct(){ overlay.classList.remove("open"); document.body.style.overflow=""; }
+function popQty(){ var v = parseInt(document.getElementById("popQty").value,10); if(isNaN(v)||v<1) v=1; if(v>99) v=99; return v; }
+function updatePopTotal(){ if(currentPop) document.getElementById("popTotal").textContent = rs(currentPop.price * popQty()); }
+document.getElementById("popClose").addEventListener("click", closeProduct);
+overlay.addEventListener("click", function(e){ if(e.target===overlay) closeProduct(); });
+document.getElementById("qtyMinus").addEventListener("click", function(){ var i=document.getElementById("popQty"); i.value=Math.max(1,popQty()-1); updatePopTotal(); });
+document.getElementById("qtyPlus").addEventListener("click", function(){ var i=document.getElementById("popQty"); i.value=Math.min(99,popQty()+1); updatePopTotal(); });
+document.getElementById("popQty").addEventListener("input", updatePopTotal);
+document.getElementById("popAdd").addEventListener("click", function(){
+  if(!currentPop) return;
+  cart[currentPop.id] = popQty();
+  renderCart(); closeProduct();
+  toast("✅ " + currentPop.name + " × " + cart[currentPop.id] + " added to your basket");
+  bumpCartBtn();
+});
+
+/* ================= CART ================= */
+var drawer = document.getElementById("cartDrawer"), scrim = document.getElementById("scrim");
+function openCart(){ renderCart(); drawer.classList.add("open"); scrim.classList.add("show"); document.body.style.overflow="hidden"; }
+function closeCart(){ drawer.classList.remove("open"); scrim.classList.remove("show"); document.body.style.overflow=""; }
+document.getElementById("cartBtn").addEventListener("click", openCart);
+document.getElementById("cartClose").addEventListener("click", closeCart);
+scrim.addEventListener("click", closeCart);
+function bumpCartBtn(){ var b=document.getElementById("cartBtn"); b.style.transform="scale(1.12)"; setTimeout(function(){b.style.transform="";},180); }
+function cartQtyTotal(){ var t=0; for(var k in cart) t+=cart[k]; return t; }
+function cartSubtotal(){ var t=0; for(var k in cart){ var p=prod(k); if(p) t+=p.price*cart[k]; } return t; }
+function renderCart(){
+  document.getElementById("cartCount").textContent = cartQtyTotal();
+  var box = document.getElementById("cartItems"), foot = document.getElementById("cartFoot");
+  var ids = Object.keys(cart);
+  if(!ids.length){
+    box.innerHTML = '<div class="cart-empty">🧺 Your basket is empty.<br><br>Walk to a rack, tap any product and add it here — bilkul asal dukaan ki tarah.</div>';
+    foot.innerHTML = '<button class="cont-btn" onclick="closeCart()">Continue Shopping</button>';
+    return;
+  }
+  var html = "";
+  ids.forEach(function(k){
+    var p = prod(k); if(!p) return;
+    html += '<div class="citem"><div class="thumb" style="background-image:url(\''+p.img+'\');background-position:'+(p.pos||"center")+'"></div>'
+      + '<div class="info"><h4>'+p.name+'</h4><div class="up">'+rs(p.price)+' • '+p.unit+'</div>'
+      + '<div class="controls"><div class="mini-step"><button data-act="dec" data-id="'+p.id+'">−</button><span>'+cart[k]+'</span><button data-act="inc" data-id="'+p.id+'">+</button></div>'
+      + '<button class="remove" data-act="rm" data-id="'+p.id+'">Remove</button></div></div>'
+      + '<div class="lt">'+rs(p.price*cart[k])+'</div></div>';
+  });
+  box.innerHTML = html;
+  foot.innerHTML = '<div class="trow"><span>Subtotal</span><span>'+rs(cartSubtotal())+'</span></div>'
+    + '<div class="trow"><span>Delivery</span><span>Calculated at bill</span></div>'
+    + '<div class="trow grand"><span>Total (items)</span><span>'+rs(cartSubtotal())+'</span></div>'
+    + '<button class="checkout-btn" id="goCheckout">🧾 Make My Bill →</button>'
+    + '<button class="cont-btn" onclick="closeCart()">Continue Shopping</button>';
+  document.getElementById("goCheckout").addEventListener("click", function(){ closeCart(); openCheckout(); });
+}
+document.getElementById("cartItems").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if(!b) return;
+  var id = b.getAttribute("data-id"), act = b.getAttribute("data-act"); if(!id) return;
+  if(act==="inc") cart[id] = Math.min(99,(cart[id]||1)+1);
+  if(act==="dec"){ cart[id] = (cart[id]||1)-1; if(cart[id]<=0) delete cart[id]; }
+  if(act==="rm") delete cart[id];
+  renderCart();
+});
+
+/* ================= CHECKOUT / BILL ================= */
+var method = "pickup";
+function showView(v){
+  document.getElementById("shopView").classList.toggle("hide", v!=="shop");
+  document.getElementById("checkoutView").classList.toggle("show", v==="checkout");
+  document.getElementById("adminView").classList.toggle("show", v==="admin");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+document.getElementById("backToShop1").addEventListener("click", function(){ showView("shop"); });
+document.getElementById("backToShop2").addEventListener("click", function(){ showView("shop"); });
+
+function openCheckout(){
+  if(!Object.keys(cart).length){ toast("Your basket is empty — pehle kuch add karein 🧺"); return; }
+  document.getElementById("successBox").classList.remove("show");
+  document.getElementById("successBox").style.display="none";
+  document.getElementById("billBody").style.display="";
+  renderBill();
+  showView("checkout");
+}
+function deliveryFee(){ if(method==="pickup") return 0; return cartSubtotal()>=FREE_DELIVERY_ABOVE ? 0 : DELIVERY_FEE; }
+function renderBill(){
+  var ids = Object.keys(cart), rows = "";
+  ids.forEach(function(k){ var p=prod(k); if(!p) return;
+    rows += '<tr><td>'+p.name+'<br><small style="color:var(--muted)">'+p.unit+'</small></td><td style="text-align:center">'+cart[k]+'</td><td>'+rs(p.price*cart[k])+'</td></tr>'; });
+  var sub = cartSubtotal(), fee = deliveryFee(), total = sub+fee;
+  var html = '<table><tr><th>Item</th><th style="text-align:center">Qty</th><th>Amount</th></tr>' + rows
+    + '<tr><td colspan="2">Subtotal</td><td>'+rs(sub)+'</td></tr>'
+    + '<tr><td colspan="2">'+(method==="pickup"?"Pickup from shop":"Home delivery")+(method==="delivery"&&fee===0?' <small style="color:var(--wa-dark);font-weight:700">(FREE over '+rs(FREE_DELIVERY_ABOVE)+')</small>':'')+'</td><td>'+(fee===0?"FREE":rs(fee))+'</td></tr>'
+    + '<tr class="tot"><td colspan="2">Grand Total</td><td>'+rs(total)+'</td></tr></table>';
+  html += '<div class="method" role="radiogroup" aria-label="Pickup or delivery">'
+    + '<label id="mPickup" class="'+(method==="pickup"?"sel":"")+'"><input type="radio" name="m" '+(method==="pickup"?"checked":"")+'><b>🛍️ Pick Up Myself</b><span>Main khud shop aa kar le lunga/lungi — no charges</span></label>'
+    + '<label id="mDelivery" class="'+(method==="delivery"?"sel":"")+'"><input type="radio" name="m" '+(method==="delivery"?"checked":"")+'><b>🏠 Home Delivery</b><span>'+rs(DELIVERY_FEE)+' charges • FREE over '+rs(FREE_DELIVERY_ABOVE)+'</span></label></div>';
+  html += '<div id="custFields">'
+    + '<div class="field"><label for="cName">Your Name *</label><input id="cName" type="text" placeholder="e.g. Ahmed Raza" autocomplete="name"><div class="err" id="eName">Please write your name.</div></div>'
+    + '<div class="field"><label for="cPhone">Mobile Number *</label><input id="cPhone" type="tel" placeholder="03xx xxxxxxx" autocomplete="tel"><div class="err" id="ePhone">Please write a valid mobile number.</div></div>'
+    + '<div class="field" id="addrField" style="display:'+(method==="delivery"?"block":"none")+'"><label for="cAddr">Complete Home Address *</label><textarea id="cAddr" placeholder="House, street, mohalla, area, city"></textarea><div class="err" id="eAddr">Delivery ke liye mukammal address likhein.</div></div>'
+    + '<div class="field"><label for="cNote">Note for shop (optional)</label><input id="cNote" type="text" placeholder="e.g. Cake par naam likh dein: Happy Birthday Ali"></div></div>';
+  html += '<button class="place-btn" id="placeOrderBtn">✅ Place Order — Send to Shop on WhatsApp</button>'
+    + '<p style="font-size:.78rem;color:var(--muted);text-align:center;margin-top:10px">Order confirm karne par poori detail (order number, date, time, bill) shop ke WhatsApp <b>0333 6275901</b> par chali jayegi aur Admin Inbox mein bhi save ho jayegi.</p>';
+  document.getElementById("billBody").innerHTML = html;
+  document.getElementById("mPickup").addEventListener("click", function(){ method="pickup"; renderBill(); });
+  document.getElementById("mDelivery").addEventListener("click", function(){ method="delivery"; renderBill(); });
+  document.getElementById("placeOrderBtn").addEventListener("click", placeOrder);
+}
+
+function nowPK(){
+  var d = new Date();
+  var dateStr = d.toLocaleDateString("en-GB",{timeZone:"Asia/Karachi",day:"2-digit",month:"short",year:"numeric"});
+  var timeStr = d.toLocaleTimeString("en-US",{timeZone:"Asia/Karachi",hour:"2-digit",minute:"2-digit",hour12:true});
+  return {date:dateStr, time:timeStr};
+}
+function placeOrder(){
+  var name = document.getElementById("cName").value.trim();
+  var phone = document.getElementById("cPhone").value.trim();
+  var addrEl = document.getElementById("cAddr");
+  var addr = addrEl ? addrEl.value.trim() : "";
+  var note = document.getElementById("cNote").value.trim();
+  var ok = true;
+  document.getElementById("eName").style.display = name ? "none":"block"; if(!name) ok=false;
+  var phoneOk = /^[0-9+\-\s]{10,16}$/.test(phone);
+  document.getElementById("ePhone").style.display = phoneOk ? "none":"block"; if(!phoneOk) ok=false;
+  if(method==="delivery"){ var aOk = addr.length>=10; document.getElementById("eAddr").style.display = aOk?"none":"block"; if(!aOk) ok=false; }
+  if(!ok){ toast("⚠️ Please fill the required details correctly."); return; }
+
+  var t = nowPK();
+  var orderNo = "HMD-" + new Date().toISOString().slice(0,10).replace(/-/g,"") + "-" + String(orders.length+1).padStart(3,"0");
+  var items = [];
+  Object.keys(cart).forEach(function(k){ var p=prod(k); if(p) items.push({name:p.name, unit:p.unit, qty:cart[k], price:p.price, total:p.price*cart[k]}); });
+  var order = { no:orderNo, date:t.date, time:t.time, items:items, subtotal:cartSubtotal(), fee:deliveryFee(), total:cartSubtotal()+deliveryFee(),
+    method:method, customer:{name:name, phone:phone, address: method==="delivery"?addr:"— (Pickup from shop)", note:note}, status:"new", read:false };
+  orders.unshift(order); saveOrders();
+  if(ORDER_FORM_ENDPOINT){ try{ fetch(ORDER_FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(order)}).catch(function(){}); }catch(e){} }
+  updateBell(); renderAdmin();
+  showNewOrderBanner();
+  var waUrl = "https://wa.me/" + SHOP_WHATSAPP + "?text=" + encodeURIComponent(orderMessage(order));
+  var sb = document.getElementById("successBox");
+  document.getElementById("billBody").style.display = "none";
+  sb.style.display = "block"; sb.classList.add("show");
+  sb.innerHTML = '<div class="tick">✓</div><h3>Order mil gaya! 🎉</h3>'
+    + '<p>Shukriya, <b>'+escapeHtml(name)+'</b>! Your order is saved in the shop\'s Admin Inbox.</p>'
+    + '<div class="ono">Order No: '+orderNo+'<br><small style="font-weight:500;color:var(--muted)">'+t.date+' • '+t.time+' (PKT) • Total: '+rs(order.total)+' • '+(method==="pickup"?"Pickup":"Home Delivery")+'</small></div>'
+    + '<p>Last step — neeche button dabayein taake order ki poori detail shop ke WhatsApp par bhi chali jaye:</p>'
+    + '<a class="wa-btn" href="'+waUrl+'" target="_blank" rel="noopener">📲 Send Order on WhatsApp</a><br>'
+    + '<button class="ghost-btn" id="dlBill">⬇ Download Bill</button> <button class="ghost-btn" id="shopMore">Continue Shopping</button>';
+  document.getElementById("dlBill").addEventListener("click", function(){ downloadBill(order); });
+  document.getElementById("shopMore").addEventListener("click", function(){ showView("shop"); });
+  cart = {}; renderCart();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function orderMessage(o){
+  var lines = ["🧾 *NEW ORDER — Hamdard Sweets & Bakers*","Order No: " + o.no, "Date: " + o.date, "Time: " + o.time + " (PKT)", "--------------------------"];
+  o.items.forEach(function(it,i){ lines.push((i+1)+". " + it.name + " (" + it.unit + ") x " + it.qty + " = Rs " + it.total.toLocaleString("en-PK")); });
+  lines.push("--------------------------","Subtotal: Rs " + o.subtotal.toLocaleString("en-PK"), (o.method==="pickup"?"Pickup: FREE":"Delivery: " + (o.fee===0?"FREE":"Rs " + o.fee)), "*Grand Total: Rs " + o.total.toLocaleString("en-PK") + "*","--------------------------",
+    o.method==="pickup" ? "🛍️ *PICKUP from shop*" : "🏠 *HOME DELIVERY*",
+    "Name: " + o.customer.name, "Phone: " + o.customer.phone);
+  if(o.method==="delivery") lines.push("Address: " + o.customer.address);
+  if(o.customer.note) lines.push("Note: " + o.customer.note);
+  return lines.join("\n");
+}
+function downloadBill(o){
+  var txt = "HAMDARD SWEETS & BAKERS — Since 1957\n==================================\n" + orderMessage(o).replace(/\*/g,"") + "\n\nThank you for shopping with Hamdard!\nWhatsApp: 0333 6275901";
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([txt],{type:"text/plain"}));
+  a.download = o.no + "-bill.txt"; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+function escapeHtml(s){ return s.replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+/* ================= ADMIN INBOX + BELL ================= */
+function updateBell(){
+  var u = unreadCount(), b = document.getElementById("bellBadge");
+  b.textContent = u; b.classList.toggle("hide", u===0);
+  document.getElementById("newCount").textContent = newCount();
+}
+function showNewOrderBanner(){
+  var bn = document.getElementById("orderBanner"); bn.classList.add("show");
+  setTimeout(function(){ bn.classList.remove("show"); }, 6000);
+}
+document.getElementById("bannerViewBtn").addEventListener("click", function(){ openAdmin("new"); });
+function openAdmin(tab){
+  adminTab = tab || "new";
+  orders.forEach(function(o){ o.read = true; }); saveOrders(); updateBell();
+  document.getElementById("orderBanner").classList.remove("show");
+  renderAdmin(); showView("admin");
+}
+document.getElementById("bellBtn").addEventListener("click", function(){ openAdmin("new"); });
+document.getElementById("adminBtn").addEventListener("click", function(){ openAdmin("new"); });
+document.getElementById("tabNew").addEventListener("click", function(){ adminTab="new"; renderAdmin(); });
+document.getElementById("tabAll").addEventListener("click", function(){ adminTab="all"; renderAdmin(); });
+document.getElementById("tabItems").addEventListener("click", function(){ adminTab="items"; renderAdmin(); });
+function renderAdmin(){
+  document.getElementById("tabNew").classList.toggle("active", adminTab==="new");
+  document.getElementById("tabAll").classList.toggle("active", adminTab==="all");
+  document.getElementById("tabItems").classList.toggle("active", adminTab==="items");
+  document.getElementById("newCount").textContent = newCount();
+  var isItems = adminTab==="items";
+  document.getElementById("ordersList").style.display = isItems ? "none" : "";
+  document.getElementById("itemsPane").style.display = isItems ? "block" : "none";
+  if(isItems){ renderItemsList(); return; }
+  var list = adminTab==="new" ? orders.filter(function(o){return o.status==="new";}) : orders;
+  var box = document.getElementById("ordersList");
+  if(!list.length){
+    box.innerHTML = '<div class="admin-empty">'+(adminTab==="new" ? "🎉 No new orders right now.<br>New orders yahan foran nazar aayenge." : "Abhi tak koi order nahi aaya.<br>Customer jab order karega, woh yahan save ho jayega.")+'</div>';
+    return;
+  }
+  var html = "";
+  list.forEach(function(o, idx){
+    var realIdx = orders.indexOf(o);
+    var itemsHtml = "";
+    o.items.forEach(function(it){ itemsHtml += '<tr><td>'+escapeHtml(it.name)+' <small style="color:var(--muted)">('+it.unit+')</small></td><td style="text-align:center">× '+it.qty+'</td><td>'+rs(it.total)+'</td></tr>'; });
+    html += '<div class="order-card" id="ocard-'+realIdx+'"><button class="order-top" data-exp="'+realIdx+'">'
+      + '<span><span class="ono2">'+o.no+'</span><br><span class="meta">'+o.date+' • '+o.time+' • '+(o.method==="pickup"?"🛍️ Pickup":"🏠 Delivery")+' • '+escapeHtml(o.customer.name)+'</span></span>'
+      + '<span class="amt">'+rs(o.total)+'</span><span class="status '+o.status+'">'+(o.status==="new"?"New":"Done")+'</span></button>'
+      + '<div class="order-detail"><table>'+itemsHtml
+      + '<tr><td colspan="2">Subtotal</td><td>'+rs(o.subtotal)+'</td></tr>'
+      + '<tr><td colspan="2">'+(o.method==="pickup"?"Pickup":"Delivery")+'</td><td>'+(o.fee===0?"FREE":rs(o.fee))+'</td></tr>'
+      + '<tr><td colspan="2"><b>Grand Total</b></td><td><b>'+rs(o.total)+'</b></td></tr></table>'
+      + '<div>👤 <b>'+escapeHtml(o.customer.name)+'</b> • 📞 '+escapeHtml(o.customer.phone)+'</div>'
+      + '<div>📍 '+escapeHtml(o.customer.address)+'</div>'
+      + (o.customer.note ? '<div>📝 Note: '+escapeHtml(o.customer.note)+'</div>' : '')
+      + (o.status==="new" ? '<button class="done-btn" data-done="'+realIdx+'">✓ Mark as Done</button>' : '<div style="margin-top:8px;color:var(--muted);font-size:.8rem">✓ Completed</div>')
+      + '</div></div>';
+  });
+  box.innerHTML = html;
+}
+document.getElementById("ordersList").addEventListener("click", function(e){
+  var exp = e.target.closest("[data-exp]");
+  if(exp){ document.getElementById("ocard-"+exp.getAttribute("data-exp")).classList.toggle("exp"); return; }
+  var dn = e.target.closest("[data-done]");
+  if(dn){ var o = orders[parseInt(dn.getAttribute("data-done"),10)]; if(o){ o.status="done"; o.read=true; saveOrders(); updateBell(); renderAdmin(); toast("✓ Order " + o.no + " marked as Done"); } }
+});
+
+/* ================= ADMIN: ADD / MANAGE ITEMS ================= */
+var editingId = null, pendingImg = "";
+var PRESET_PHOTOS = ["assets/slide-cakes.webp","assets/slide-sweets.webp","assets/slide-beverages.webp","assets/slide-dairy.webp","assets/slide-snacks.webp","assets/slide-kids.webp","assets/slide-grocery.webp","assets/cat-cakes.webp","assets/cat-sweets.webp","assets/cat-beverages.webp","assets/cat-dairy.webp","assets/cat-snacks.webp","assets/cat-kids.webp","assets/cat-grocery.webp","assets/prod-chocfudge.webp","assets/prod-blackforest.webp","assets/prod-pineapple.webp","assets/prod-coffeecrunch.webp","assets/prod-butterbiscuits.webp","assets/prod-nankhatai.webp","assets/prod-chocochip.webp","assets/prod-zeera.webp","assets/prod-khari.webp","assets/prod-cakerusk.webp","assets/prod-teacake.webp","assets/prod-mithaimix.webp","assets/prod-coconut.webp","assets/prod-mango.webp","assets/prod-applejuice.webp","assets/prod-pomjuice.webp","assets/prod-cola.webp","assets/prod-cans.webp","assets/prod-water.webp","assets/prod-jubilee.webp","assets/prod-gummy.webp","assets/prod-wafers.webp","assets/prod-chips.webp","assets/prod-nescafe.webp","assets/prod-jam.webp","assets/prod-giftbasket.webp","assets/prod-candles.webp","assets/prod-gulabjamun.webp","assets/prod-barfi.webp","assets/prod-roohafza.webp","assets/prod-milk.webp","assets/prod-dahi.webp","assets/prod-cream.webp","assets/prod-dairyboard.webp","assets/prod-chocmilk.webp","assets/prod-pizzatikka.webp","assets/prod-pizzacheese.webp","assets/prod-fries.webp","assets/prod-patties.webp","assets/prod-lollipop.webp","assets/prod-jelly.webp","assets/prod-chocobar.webp","assets/prod-tea.webp","assets/prod-honey.webp","assets/cakes.jpg","assets/cakes2.jpg","assets/biscuits.jpg","assets/biscuits2.jpg","assets/khari.jpg","assets/teacakes.jpg","assets/juices.jpg","assets/fridge.jpg","assets/cans.jpg","assets/counter.jpg","assets/snacks-rack.jpg","assets/shop-6.jpg","assets/shop-7.jpg","assets/shop-8.jpg","assets/storefront.jpg","assets/storefront-side.jpg","assets/aisle.jpg","assets/entrance.jpg"];
+(function initItemForm(){
+  var catSel = document.getElementById("fCat");
+  CATS.forEach(function(c){ var o=document.createElement("option"); o.value=c.id; o.textContent=c.name; catSel.appendChild(o); });
+  var pre = document.getElementById("fPreset");
+  var o0=document.createElement("option"); o0.value=""; o0.textContent="— Category ki default photo —"; pre.appendChild(o0);
+  PRESET_PHOTOS.forEach(function(src){ var o=document.createElement("option"); o.value=src; o.textContent=src.replace("assets/",""); pre.appendChild(o); });
+  pre.addEventListener("change", function(){ if(pre.value){ pendingImg = pre.value; setPreview(pre.value); } });
+  document.getElementById("fFile").addEventListener("change", function(){
+    var f = this.files && this.files[0]; if(!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var max = 900, w = img.width, h = img.height, sc = Math.min(1, max/Math.max(w,h));
+        var cv = document.createElement("canvas"); cv.width = Math.round(w*sc); cv.height = Math.round(h*sc);
+        cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+        pendingImg = cv.toDataURL("image/jpeg", .82); setPreview(pendingImg);
+        document.getElementById("fPreset").value = "";
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(f);
+  });
+  document.getElementById("saveItemBtn").addEventListener("click", saveItemFromForm);
+  document.getElementById("cancelEditBtn").addEventListener("click", resetItemForm);
+})();
+function setPreview(src){ var im = document.getElementById("fPreview"); if(src){ im.src = src; im.style.display="block"; } else { im.removeAttribute("src"); im.style.display="none"; } }
+function catDefaultImg(catId){ for(var i=0;i<CATS.length;i++) if(CATS[i].id===catId) return CATS[i].img; return "assets/counter.jpg"; }
+function resetItemForm(){
+  editingId = null; pendingImg = "";
+  ["fName","fUnit","fPrice","fOld","fDesc"].forEach(function(id){ document.getElementById(id).value=""; });
+  document.getElementById("fFile").value = ""; document.getElementById("fPreset").value = "";
+  document.getElementById("fCat").selectedIndex = 0;
+  setPreview("");
+  document.getElementById("itemFormTitle").textContent = "➕ Add New Item";
+  document.getElementById("saveItemBtn").textContent = "✓ Add Item to Shop";
+  document.getElementById("cancelEditBtn").style.display = "none";
+  document.getElementById("itemFormMsg").textContent = "";
+}
+function saveItemFromForm(){
+  var cat = document.getElementById("fCat").value;
+  var name = document.getElementById("fName").value.trim();
+  var unit = document.getElementById("fUnit").value.trim() || "per piece";
+  var price = parseInt(document.getElementById("fPrice").value,10);
+  var oldV = parseInt(document.getElementById("fOld").value,10);
+  var desc = document.getElementById("fDesc").value.trim();
+  var msg = document.getElementById("itemFormMsg");
+  if(!name){ msg.textContent = "⚠️ Item ka naam likhein."; return; }
+  if(isNaN(price) || price<=0){ msg.textContent = "⚠️ Sahi price likhein (Rs mein)."; return; }
+  var data = { cat:cat, name:name, unit:unit, price:price, oldPrice:(!isNaN(oldV) && oldV>price) ? oldV : null,
+    desc: desc || "Fresh from Hamdard Sweets & Bakers — quality guaranteed since 1957.",
+    img: pendingImg || catDefaultImg(cat), pos:"center" };
+  if(editingId !== null){
+    if(String(editingId).charAt(0)==="a"){
+      for(var i=0;i<catalogStore.custom.length;i++) if(String(catalogStore.custom[i].id)===String(editingId)) catalogStore.custom[i] = Object.assign({}, catalogStore.custom[i], data);
+    } else {
+      catalogStore.edits[editingId] = Object.assign({}, catalogStore.edits[editingId]||{}, data);
+    }
+    toast("✓ Item update ho gaya: " + name);
+  } else {
+    data.id = "a" + Date.now();
+    catalogStore.custom.push(data);
+    toast("✓ Naya item shop mein add ho gaya: " + name);
+  }
+  saveCatalogStore(); refreshCatalog(); resetItemForm(); renderItemsList();
+}
+function editItem(id){
+  var p = prod(id); if(!p) return;
+  editingId = p.id;
+  document.getElementById("fCat").value = p.cat;
+  document.getElementById("fName").value = p.name;
+  document.getElementById("fUnit").value = p.unit || "";
+  document.getElementById("fPrice").value = p.price;
+  document.getElementById("fOld").value = p.oldPrice || "";
+  document.getElementById("fDesc").value = p.desc || "";
+  pendingImg = p.img || "";
+  document.getElementById("fPreset").value = PRESET_PHOTOS.indexOf(p.img)>=0 ? p.img : "";
+  setPreview(p.img);
+  document.getElementById("itemFormTitle").textContent = "✏️ Edit Item — " + p.name;
+  document.getElementById("saveItemBtn").textContent = "✓ Save Changes";
+  document.getElementById("cancelEditBtn").style.display = "inline-block";
+  document.getElementById("itemFormMsg").textContent = "";
+  document.getElementById("adminView").scrollIntoView({behavior:"smooth"});
+}
+function deleteItem(id){
+  var p = prod(id); if(!p) return;
+  if(String(id).charAt(0)==="a"){
+    catalogStore.custom = catalogStore.custom.filter(function(x){ return String(x.id)!==String(id); });
+  } else {
+    if(catalogStore.deleted.indexOf(p.id)<0) catalogStore.deleted.push(p.id);
+    delete catalogStore.edits[p.id];
+  }
+  if(editingId !== null && String(editingId)===String(id)) resetItemForm();
+  saveCatalogStore(); refreshCatalog(); renderItemsList();
+  toast("🗑️ " + p.name + " shop se hata diya gaya");
+}
+function renderItemsList(){
+  var box = document.getElementById("itemsList");
+  var html = "";
+  CATS.forEach(function(c){
+    var items = PRODUCTS.filter(function(p){ return p.cat===c.id; });
+    html += '<div class="icat-head">'+c.name+'<span>'+items.length+' items</span></div>';
+    if(!items.length){ html += '<div class="irow-empty">Is category mein abhi koi item nahi — ooper form se add karein.</div>'; }
+    items.forEach(function(p){
+      html += '<div class="irow"><img class="ithumb" src="'+p.img+'" alt="" style="object-position:'+(p.pos||"center")+'">'
+        + '<span class="iinfo"><b>'+escapeHtml(p.name)+'</b><small>'+escapeHtml(p.unit||"")+' • '+rs(p.price)+(p.oldPrice?' <s>'+rs(p.oldPrice)+'</s>':'')+(String(p.id).charAt(0)==="a"?' • <em>Admin added</em>':'')+'</small></span>'
+        + '<button class="ibtn" data-edit="'+p.id+'">✏️ Edit</button>'
+        + '<button class="ibtn del" data-del="'+p.id+'">🗑️ Delete</button></div>';
+    });
+  });
+  box.innerHTML = html;
+}
+document.getElementById("itemsList").addEventListener("click", function(e){
+  var ed = e.target.closest("[data-edit]"); if(ed){ editItem(ed.getAttribute("data-edit")); return; }
+  var dl = e.target.closest("[data-del]"); if(dl){ deleteItem(dl.getAttribute("data-del")); }
+});
+
+/* ================= OFFERS ================= */
+var offersGrid = document.getElementById("offersGrid");
+function renderOffers(){
+  offersGrid.innerHTML = "";
+  var deals = PRODUCTS.filter(function(p){ return !!p.oldPrice; });
+  if(!deals.length){
+    offersGrid.innerHTML = '<p class="demo-note" style="grid-column:1/-1;text-align:left;padding:10px 0">Filhaal koi sale offer nahi — Admin Panel mein kisi item par Old Price lagayein to woh yahan SALE mein nazar aayega.</p>';
+    return;
+  }
+  deals.forEach(function(p){
+    var off = Math.round((1 - p.price/p.oldPrice)*100);
+    var b = document.createElement("button"); b.className = "deal"; b.setAttribute("aria-label", p.name + " offer");
+    b.innerHTML = '<span class="off-badge">−'+off+'% OFF</span>'
+      + '<img class="dimg" src="'+p.img+'" alt="'+escapeHtml(p.name)+'" style="object-position:'+(p.pos||"center")+'">'
+      + '<span class="dbody"><h3>'+escapeHtml(p.name)+'</h3><span class="unit">'+escapeHtml(p.unit||"")+' • '+catName(p.cat)+'</span>'
+      + '<span class="drow"><span class="old">'+rs(p.oldPrice)+'</span><span class="new">'+rs(p.price)+'</span></span></span>';
+    b.addEventListener("click", function(){ openProduct(p.id); });
+    offersGrid.appendChild(b);
+  });
+}
+renderOffers();
+
+/* ================= HERO SLIDER ================= */
+(function(){
+  var track = document.getElementById("slidesTrack");
+  var slides = track.children.length;
+  var dotsBox = document.getElementById("slideDots");
+  var idx = 0, timer = null;
+  for(var i=0;i<slides;i++){ (function(n){ var d=document.createElement("button"); d.setAttribute("aria-label","Go to slide "+(n+1)); d.addEventListener("click",function(){ go(n); restart(); }); dotsBox.appendChild(d); })(i); }
+  function paint(){ var ds = dotsBox.children; for(var j=0;j<ds.length;j++) ds[j].classList.toggle("on", j===idx); }
+  /* All 7 slide photos are inline background images in the HTML, so every
+     slide is fetched eagerly with the page — no deferred loading chain. */
+  function go(n){ idx = (n+slides)%slides; track.scrollTo({left: idx*track.clientWidth, behavior:"smooth"}); paint(); }
+  track.addEventListener("scroll", function(){ var n = Math.round(track.scrollLeft / Math.max(1,track.clientWidth)); if(n!==idx && n>=0 && n<slides){ idx = n; paint(); } }, {passive:true});
+  function restart(){ clearInterval(timer); timer = setInterval(function(){ go(idx+1); }, 3600); }
+  document.getElementById("slideNext").addEventListener("click", function(){ go(idx+1); restart(); });
+  document.getElementById("slidePrev").addEventListener("click", function(){ go(idx-1); restart(); });
+  var slider = document.getElementById("heroSlider");
+  slider.addEventListener("touchstart", function(){ restart(); }, {passive:true});
+  slider.addEventListener("click", function(e){ var g = e.target.closest("[data-goto]"); if(g){ var el = document.getElementById(g.getAttribute("data-goto")); if(el) el.scrollIntoView({behavior:"smooth"}); } });
+  paint(); restart();
+})();
+
+/* ================= TOAST + INIT ================= */
+var toastTimer = null;
+function toast(msg){
+  var t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+renderCart(); updateBell(); renderAdmin();
+</script>
+</body>
+</html>
